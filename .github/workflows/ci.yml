@@ -31,3 +31,42 @@ jobs:
         run: npm ci
       - name: Executar testes
         run: npm test
+  build:
+    name: Gerar site
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter código
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Preparar Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Instalar projeto
+        run: npm ci
+      - name: Gerar arquivos
+        run: npm run build
+      - name: Guardar site
+        uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: dist/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 1
+  verify-artifact:
+    name: Conferir artefato
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar site
+        uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: site
+      - name: Conferir arquivo recebido
+        run: |
+          test -s site/index.html
+          echo "O index.html foi recebido em outro job."
