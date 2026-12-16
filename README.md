@@ -1,15 +1,15 @@
-# GitHub Actions: do primeiro workflow à entrega contínua
+# Parabéns, @gabrielhartog-invillia!
 
-<img src="https://octodex.github.com/images/Professortocat_v2.png" align="right" height="200px" alt="Professortocat, a Mona professora" />
+Você concluiu **GitHub Actions: do primeiro workflow à entrega contínua**.
 
-Olá @gabrielhartog-invillia!
+Seu projeto tem testes em matriz, build, transferência de artefatos e publicação no GitHub Pages.
 
-Aqui é a Mona. Terminei de preparar seu exercício. Espero que goste! 💚
+- **[Abrir o site publicado](https://gabrielhartog-invillia.github.io/skills-getting-started-with-github-actions/)**
+- [Rever as etapas e os resultados](https://github.com/gabrielhartog-invillia/skills-getting-started-with-github-actions/issues/1)
+- [Explorar outros exercícios do GitHub Skills](https://learn.github.com/skills)
 
-Lembre-se, o ritmo é seu, então não hesite em fazer uma pausa! ☕️
+O **Passo 6** é um desafio opcional (composite action): as instruções estão na [issue do exercício](https://github.com/gabrielhartog-invillia/skills-getting-started-with-github-actions/issues/1). Pular o desafio não altera sua conclusão.
 
-[![Ir para o Exercício](https://img.shields.io/badge/Ir%20para%20o%20Exerc%C3%ADcio-%E2%86%92-1f883d?style=for-the-badge&logo=github&labelColor=197935)](https://github.com/gabrielhartog-invillia/skills-getting-started-with-github-actions/issues/1)
+O workflow **CI** continua disponível para suas próximas mudanças. Os workflows numerados do tutor foram desativados, exceto o do desafio opcional.
 
----
-
-&copy; GitHub, Inc. &bull; [Código de Conduta](https://www.contributor-covenant.org/pt-br/version/2/1/code_of_conduct/) &bull; [Licença MIT](LICENSE)
+Ao encerrar, confira se enviou suas alterações com `git push` e pare o ambiente em [Seus codespaces](https://github.com/codespaces), no menu **… → Stop codespace**. Fechar a aba não o para imediatamente; um ambiente parado ainda ocupa armazenamento. Isso não desliga o site no Pages.
