@@ -97,6 +97,8 @@ jobs:
         with:
           path: site
           name: github-pages-${{ github.run_attempt }}
+      - name: Aguardar disponibilidade do pacote
+        run: sleep 60
       - name: Publicar
         id: publicar
         uses: actions/deploy-pages@v5
