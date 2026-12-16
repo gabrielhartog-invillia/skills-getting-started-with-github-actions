@@ -1,0 +1,104 @@
+name: CI
+
+on:
+  push:
+    branches: [main, ci-pipeline, composite-action]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Testes (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [24, 26]
+    steps:
+      - name: Obter código
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Preparar Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Instalar projeto
+        run: npm ci
+      - name: Executar testes
+        run: npm test
+  build:
+    name: Gerar site
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter código
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Preparar Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Instalar projeto
+        run: npm ci
+      - name: Gerar arquivos
+        run: npm run build
+        env:
+          SITE_TITLE: ${{ vars.SITE_TITLE }}
+      - name: Guardar site
+        uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: dist/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 1
+  verify-artifact:
+    name: Conferir artefato
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar site
+        uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: site
+      - name: Conferir arquivo recebido
+        run: |
+          test -s site/index.html
+          echo "O index.html foi recebido em outro job."
+  deploy:
+    name: Publicar site
+    needs: verify-artifact
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    steps:
+      - name: Baixar site
+        uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: site
+      - name: Preparar pacote do Pages
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+          name: github-pages-${{ github.run_attempt }}
+      - name: Publicar
+        id: publicar
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
